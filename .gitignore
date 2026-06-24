@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+.thumbnail
+
+# Unused HTML variants
+Aaliyah 21st Invitation.dc.html
+Aaliyah Invitation (shareable).html
+
+# Source/reference assets
+assets/21-src.png
+assets/corner-src.jpg
+assets/glitter-src.jpg
+assets/topflourish-src.jpg
+assets/ref.png
+assets/vine-corner.png
+assets/vine-flap.png
+
+# Development files
+screenshots/
+uploads/

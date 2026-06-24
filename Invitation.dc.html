@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+@keyframes inv-shimmer { to { background-position: 220% center; } }
+@keyframes inv-pulse { 0%,100% { opacity: .55; transform: translateY(0); } 50% { opacity: 1; transform: translateY(2px); } }
+@keyframes inv-sealglow { 0%,100% { box-shadow: 0 6px 18px rgba(0,0,0,.35), inset 0 2px 6px rgba(255,255,255,.35), inset 0 -4px 8px rgba(0,0,0,.35); } 50% { box-shadow: 0 6px 26px rgba(190,150,60,.55), inset 0 2px 6px rgba(255,255,255,.4), inset 0 -4px 8px rgba(0,0,0,.35); } }
+@keyframes inv-rise { 0% { transform: translateY(0) scale(1); opacity: 0; } 12% { opacity: 1; } 70% { opacity: .85; } 100% { transform: translateY(-360px) scale(.35); opacity: 0; } }
+@keyframes inv-twinkle { 0%,100% { opacity: .15; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.15); } }
+</style>
+</helmet>
+<div style="position:relative; width:440px; height:820px; margin:0 auto; overflow:hidden; perspective:1500px; font-family:'Cormorant Garamond',serif; background:{{ t.frameBg }}; --env-bg:{{ t.envBg }}; --env-edge:{{ t.envEdge }}; --seal-bg:{{ t.sealBg }}; --seal-edge:{{ t.sealEdge }}; --seal-ink:{{ t.sealInk }}; --card-bg:{{ t.cardBg }}; --card-border:{{ t.cardBorder }}; --card-border2:{{ t.cardBorder2 }}; --ink-h:{{ t.inkH }}; --ink-sub:{{ t.inkSub }}; --ink-body:{{ t.inkBody }}; --gold21:{{ t.gold21 }}; --script-col:{{ t.scriptCol }}; --div-col:{{ t.divCol }}; --btn-bg:{{ t.btnBg }}; --btn-ink:{{ t.btnInk }}; --btn-border:{{ t.btnBorder }}; --seam:{{ t.seamCol }}; --badge-border:{{ t.badgeBorder }}">
+
+  <!-- ===================== THE CARD (slides up & out) ===================== -->
+  <div style="position:absolute; left:24px; top:24px; width:392px; height:772px; border-radius:12px; background:var(--card-bg,#fffdf7); border:1px solid var(--card-border,#c9a85a); box-shadow:{{ cardShadow }}; transform-origin:50% 50%; transform:{{ cardTransform }}; z-index:{{ cardZ }}; overflow-y:{{ cardOverflow }}; overflow-x:hidden; transition:transform 1.25s cubic-bezier(.19,1,.22,1) .15s, box-shadow 1.25s ease .15s; will-change:transform; -webkit-overflow-scrolling:touch;">
+
+    <!-- inner ornamental frame -->
+    <div style="position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; text-align:center; padding:42px 34px 38px;">
+
+      <sc-if value="{{ ornate }}" hint-placeholder-val="{{ true }}">
+        <div style="position:absolute; top:5px; left:5px; right:5px; bottom:5px; border:1px solid var(--card-border2,#e3d2a0); border-radius:7px; pointer-events:none; z-index:0;"></div>
+      </sc-if>
+
+      <img src="assets/glitter.png" alt="" style="position:absolute; top:60px; left:-46px; width:150px; height:auto; opacity:.16; pointer-events:none; z-index:0; mix-blend-mode:multiply;">
+      <img src="assets/glitter.png" alt="" style="position:absolute; bottom:60px; right:-46px; width:150px; height:auto; opacity:.16; pointer-events:none; z-index:0; mix-blend-mode:multiply; transform:scaleX(-1);">
+
+    <sc-if value="{{ ornate }}" hint-placeholder-val="{{ true }}">
+      <img src="assets/corner.png" alt="" style="position:absolute; top:5px; left:5px; width:66px; height:auto; pointer-events:none; opacity:.92; transform:scaleX(-1);">
+    </sc-if>
+    <sc-if value="{{ ornate }}" hint-placeholder-val="{{ true }}">
+      <img src="assets/corner.png" alt="" style="position:absolute; top:5px; right:5px; width:66px; height:auto; pointer-events:none; opacity:.92;">
+    </sc-if>
+      <!-- corner brackets -->
+      <sc-if value="{{ ornate }}" hint-placeholder-val="{{ true }}">
+        <img src="assets/corner.png" alt="" style="position:absolute; bottom:5px; left:5px; width:66px; height:auto; pointer-events:none; opacity:.92; transform:scale(-1,-1);">
+      </sc-if>
+      <sc-if value="{{ ornate }}" hint-placeholder-val="{{ true }}">
+        <img src="assets/corner.png" alt="" style="position:absolute; bottom:5px; right:5px; width:66px; height:auto; pointer-events:none; opacity:.92; transform:scaleY(-1);">
+      </sc-if>
+
+      <img src="assets/topflourish.png" alt="" style="position:absolute; top:-9px; left:50%; transform:translateX(-50%); width:128px; height:auto; pointer-events:none; z-index:1;">
+      <div style="font-size:13px; letter-spacing:.42em; text-transform:uppercase; color:var(--ink-sub,#a98a45); font-weight:500; padding-left:.42em;">You're Invited To</div>
+
+      <h1 style="margin:0; font-size:50px; line-height:.98; font-weight:600; letter-spacing:.06em; color:var(--ink-h,#7a5c1e); text-shadow:0 1px 0 rgba(255,255,255,.5);">AALIYAH&#8217;S</h1>
+      <div style="font-family:'Pinyon Script',cursive; font-size:40px; line-height:1; color:var(--script-col,#b3893a); margin-top:2px;">21<span style="font-size:24px; vertical-align:.7em;">st</span> Celebration</div>
+
+      <!-- ornate divider -->
+      <div style="display:flex; align-items:center; gap:9px; margin:16px 0 6px; color:var(--div-col,#c9a85a);">
+        <span style="width:46px; height:1px; background:var(--div-col,#c9a85a); opacity:.6;"></span>
+        <span style="font-size:13px;">&#10070;</span>
+        <span style="width:46px; height:1px; background:var(--div-col,#c9a85a); opacity:.6;"></span>
+      </div>
+
+      <!-- THE 21 -->
+      <img src="assets/twentyone.png" alt="21" style="display:block; height:{{ big21 }}; width:auto; margin:6px 0 2px; filter:drop-shadow(0 6px 16px rgba(150,110,30,.4));">
+
+      <div style="display:flex; align-items:center; gap:11px; margin-top:8px; color:var(--ink-sub,#a98a45);">
+        <span style="font-size:11px;">&#9670;</span>
+        <span style="font-size:13.5px; letter-spacing:.34em; text-transform:uppercase; font-weight:500; padding-left:.34em;">A Night To Remember</span>
+        <span style="font-size:11px;">&#9670;</span>
+      </div>
+
+      <div style="width:120px; height:1px; background:var(--div-col,#c9a85a); opacity:.5; margin:18px 0;"></div>
+
+      <div style="font-size:11px; letter-spacing:.4em; text-transform:uppercase; color:var(--ink-sub,#a98a45); padding-left:.4em;">Date</div>
+      <div style="font-size:28px; font-weight:600; letter-spacing:.12em; color:var(--ink-h,#7a5c1e); margin-top:3px;">1 AUGUST 2026</div>
+
+      <p style="font-size:16.5px; line-height:1.55; color:var(--ink-body,#6f6048); max-width:280px; margin:16px 0 6px; font-weight:500;">Join us for an unforgettable evening filled with laughter, memories, music, and magical moments as <span style="font-family:'Pinyon Script',cursive; font-size:21px; color:var(--script-col,#b3893a);">Aaliyah</span> celebrates her 21st.</p>
+
+      <!-- COUNTDOWN -->
+      <div style="margin-top:20px; width:100%; max-width:300px; border:1px solid var(--card-border,#c9a85a); border-radius:8px; padding:14px 10px 12px; background:rgba(201,168,90,.06);">
+        <div style="font-size:10.5px; letter-spacing:.34em; text-transform:uppercase; color:var(--ink-sub,#a98a45); padding-left:.34em; margin-bottom:9px;">The Celebration Begins In</div>
+        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:4px;">
+          <div><div style="font-size:30px; font-weight:600; color:var(--ink-h,#7a5c1e); line-height:1;">{{ dd }}</div><div style="font-size:9px; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-sub,#a98a45); margin-top:3px;">Days</div></div>
+          <div><div style="font-size:30px; font-weight:600; color:var(--ink-h,#7a5c1e); line-height:1;">{{ hh }}</div><div style="font-size:9px; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-sub,#a98a45); margin-top:3px;">Hours</div></div>
+          <div><div style="font-size:30px; font-weight:600; color:var(--ink-h,#7a5c1e); line-height:1;">{{ mm }}</div><div style="font-size:9px; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-sub,#a98a45); margin-top:3px;">Mins</div></div>
+          <div><div style="font-size:30px; font-weight:600; color:var(--ink-h,#7a5c1e); line-height:1;">{{ ss }}</div><div style="font-size:9px; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-sub,#a98a45); margin-top:3px;">Secs</div></div>
+        </div>
+      </div>
+
+      <!-- THE DETAILS -->
+      <div style="display:flex; align-items:center; gap:9px; margin:24px 0 16px; color:var(--ink-sub,#a98a45);">
+        <span style="width:30px; height:1px; background:var(--div-col,#c9a85a); opacity:.6;"></span>
+        <span style="font-size:12.5px; letter-spacing:.32em; text-transform:uppercase; padding-left:.32em; color:var(--ink-h,#7a5c1e);">The Details</span>
+        <span style="width:30px; height:1px; background:var(--div-col,#c9a85a); opacity:.6;"></span>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px 14px; width:100%; text-align:center;">
+        <div>
+          <div style="font-size:11px; letter-spacing:.26em; text-transform:uppercase; color:var(--ink-sub,#a98a45); margin-bottom:4px;">Time</div>
+          <div style="font-size:16px; color:var(--ink-body,#6f6048); font-weight:600;">From 15:00</div>
+        </div>
+        <div>
+          <div style="font-size:11px; letter-spacing:.26em; text-transform:uppercase; color:var(--ink-sub,#a98a45); margin-bottom:4px;">Dress Code</div>
+          <div style="font-size:15px; color:var(--ink-body,#6f6048); font-weight:600; line-height:1.35;">Semi Formal<br><span style="color:var(--ink-h,#7a5c1e);">Black &amp; Gold</span></div>
+        </div>
+        <div style="grid-column:1 / -1;">
+          <div style="font-size:11px; letter-spacing:.26em; text-transform:uppercase; color:var(--ink-sub,#a98a45); margin-bottom:4px;">Venue</div>
+          <div style="font-size:15px; color:var(--ink-body,#6f6048); line-height:1.4; font-weight:500;"><span style="color:var(--ink-h,#7a5c1e); font-weight:600;">The Highball</span><br>The Fairway Hotel, Spa &amp; Golf Resort<br>2 Setperk Rd, Randpark</div>
+        </div>
+      </div>
+
+      <!-- floral note -->
+      <div style="margin-top:22px; width:100%; max-width:300px; border-top:1px solid var(--div-col,#c9a85a); border-bottom:1px solid var(--div-col,#c9a85a); padding:13px 6px; opacity:.95;">
+        <div style="font-family:'Pinyon Script',cursive; font-size:24px; color:var(--script-col,#b3893a); line-height:1; margin-bottom:5px;">A little something</div>
+        <div style="font-size:14.5px; line-height:1.5; color:var(--ink-body,#6f6048); font-weight:500;">To make Aaliyah&#8217;s day even more special, please bring a bouquet of flowers &mdash; lilies or tulips.</div>
+      </div>
+
+      <!-- badges -->
+      <div style="display:flex; gap:10px; align-items:center; margin-top:20px;">
+        <span style="font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-h,#7a5c1e); border:1px solid var(--badge-border,#cdae62); border-radius:30px; padding:6px 14px;">By Invitation Only</span>
+        <span style="color:var(--script-col,#b3893a); font-size:13px;">&#10084;</span>
+        <span style="font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-h,#7a5c1e); border:1px solid var(--badge-border,#cdae62); border-radius:30px; padding:6px 14px;">No Under 12s</span>
+      </div>
+
+      <!-- RSVP + actions -->
+      <div style="width:100%; max-width:310px; margin-top:24px;">
+        <div style="font-size:11px; letter-spacing:.32em; text-transform:uppercase; color:var(--ink-sub,#a98a45); padding-left:.32em; margin-bottom:12px;">Kindly RSVP</div>
+
+        <div style="border:1px solid var(--card-border,#c9a85a); border-radius:8px; padding:13px 10px 11px; background:rgba(201,168,90,.06); margin-bottom:13px;">
+          <div style="font-size:10.5px; letter-spacing:.3em; text-transform:uppercase; color:var(--ink-sub,#a98a45); padding-left:.3em; margin-bottom:8px;">Please Respond Within</div>
+          <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:4px;">
+            <div><div style="font-size:26px; font-weight:600; color:var(--ink-h,#7a5c1e); line-height:1;">{{ rdd }}</div><div style="font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-sub,#a98a45); margin-top:3px;">Days</div></div>
+            <div><div style="font-size:26px; font-weight:600; color:var(--ink-h,#7a5c1e); line-height:1;">{{ rhh }}</div><div style="font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-sub,#a98a45); margin-top:3px;">Hours</div></div>
+            <div><div style="font-size:26px; font-weight:600; color:var(--ink-h,#7a5c1e); line-height:1;">{{ rmm }}</div><div style="font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-sub,#a98a45); margin-top:3px;">Mins</div></div>
+            <div><div style="font-size:26px; font-weight:600; color:var(--ink-h,#7a5c1e); line-height:1;">{{ rss }}</div><div style="font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-sub,#a98a45); margin-top:3px;">Secs</div></div>
+          </div>
+          <div style="font-size:12.5px; color:var(--ink-body,#6f6048); font-weight:600; letter-spacing:.04em; margin-top:9px;">Kindly reply by <span style="color:var(--ink-h,#7a5c1e);">15 July 2026</span></div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:9px;">
+          <a href="https://wa.me/27840665919" target="_blank" rel="noopener" style="display:flex; flex-direction:column; gap:2px; align-items:center; text-decoration:none; padding:11px 8px; border-radius:8px; background:var(--btn-bg); border:1px solid var(--btn-border,#a87f2c); box-shadow:0 6px 14px -6px rgba(120,90,20,.5);">
+            <span style="font-size:13.5px; font-weight:600; letter-spacing:.05em; color:var(--btn-ink,#fffdf5);">Niyaal</span>
+            <span style="font-size:12px; color:var(--btn-ink,#fffdf5); opacity:.92;">084 066 5919</span>
+          </a>
+          <a href="https://wa.me/27686346378" target="_blank" rel="noopener" style="display:flex; flex-direction:column; gap:2px; align-items:center; text-decoration:none; padding:11px 8px; border-radius:8px; background:var(--btn-bg); border:1px solid var(--btn-border,#a87f2c); box-shadow:0 6px 14px -6px rgba(120,90,20,.5);">
+            <span style="font-size:13.5px; font-weight:600; letter-spacing:.05em; color:var(--btn-ink,#fffdf5);">Aaliyah</span>
+            <span style="font-size:12px; color:var(--btn-ink,#fffdf5); opacity:.92;">068 634 6378</span>
+          </a>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:9px;">
+          <a href="{{ calUrl }}" target="_blank" rel="noopener" style="text-decoration:none; padding:11px 8px; border-radius:8px; border:1px solid var(--btn-border,#a87f2c); color:var(--ink-h,#7a5c1e); font-size:12.5px; font-weight:600; letter-spacing:.06em; background:rgba(201,168,90,.07);">Add to Calendar</a>
+          <a href="{{ mapUrl }}" target="_blank" rel="noopener" style="text-decoration:none; padding:11px 8px; border-radius:8px; border:1px solid var(--btn-border,#a87f2c); color:var(--ink-h,#7a5c1e); font-size:12.5px; font-weight:600; letter-spacing:.06em; background:rgba(201,168,90,.07);">Get Directions</a>
+        </div>
+      </div>
+
+      <div style="font-family:'Pinyon Script',cursive; font-size:30px; color:var(--script-col,#b3893a); line-height:1.1; margin-top:26px;">We can&#8217;t wait to celebrate with you!</div>
+
+      <button onClick="{{ close }}" style="margin-top:24px; opacity:{{ replayOpacity }}; pointer-events:{{ replayPe }}; transition:opacity .4s ease; cursor:pointer; background:rgba(201,168,90,.07); border:1px solid var(--badge-border,#cdae62); border-radius:30px; padding:9px 20px; font-family:'Cormorant Garamond',serif; font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--ink-sub,#a98a45);">&#8635; Seal Again</button>
+
+    </div>
+  </div>
+
+  <!-- ===================== THE ENVELOPE (from reference art) ===================== -->
+  <!-- body: full envelope minus the flap triangle — folds down & away on reveal -->
+  <img src="assets/envelope-full.png" alt="" style="position:absolute; left:18px; top:340px; width:404px; height:278px; z-index:{{ bodyZ }}; pointer-events:none; transform-origin:50% 100%; transform:{{ bodyTransform }}; opacity:{{ bodyOpacity }}; transition:transform .9s cubic-bezier(.45,0,.18,1), opacity .65s ease .2s; filter:drop-shadow(0 26px 44px rgba(40,28,0,.5)); clip-path:polygon(0% 0%, 49.5% 42%, 100% 0%, 100% 100%, 0% 100%);">
+
+  <!-- flap: top triangle, hinges open -->
+  <img src="assets/envelope-full.png" alt="" style="position:absolute; left:18px; top:340px; width:404px; height:278px; z-index:{{ flapZ }}; pointer-events:none; transform-origin:50% 0; transform:{{ flapTransform }}; opacity:{{ envOpacity }}; transition:transform 1.2s cubic-bezier(.42,.02,.18,1), opacity .6s ease; backface-visibility:hidden; clip-path:polygon(0% 0%, 100% 0%, 49.5% 42%);">
+
+  <!-- wax seal (the button) -->
+  <button onClick="{{ open }}" aria-label="Open invitation" style="position:absolute; left:160px; top:421px; width:110px; height:110px; border:none; padding:0; background:transparent; cursor:pointer; z-index:6; opacity:{{ sealOpacity }}; pointer-events:{{ sealPe }}; transition:opacity .45s ease, transform .45s ease; transform:scale({{ sealScale }}); border-radius:50%;">
+    <img src="assets/seal.png" alt="A" style="width:100%; height:100%; display:block; filter:drop-shadow(0 5px 10px rgba(60,40,0,.45)); animation:inv-sealglow 2.8s ease-in-out infinite; border-radius:50%;">
+  </button>
+
+  <!-- tap hint -->
+  <div style="position:absolute; left:0; right:0; top:636px; text-align:center; z-index:6; opacity:{{ hintOpacity }}; transition:opacity .4s ease; pointer-events:none;">
+    <div style="font-size:12px; letter-spacing:.32em; text-transform:uppercase; color:var(--ink-sub,#a98a45); padding-left:.32em; animation:inv-pulse 2.2s ease-in-out infinite;">Tap the seal to open</div>
+  </div>
+
+  <!-- gold particle shimmer (during reveal) -->
+  <div style="position:absolute; left:0; right:0; top:0; bottom:0; z-index:9; pointer-events:none; opacity:{{ particlesOpacity }}; transition:opacity .8s ease;">{{ particles }}</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:440,&quot;height&quot;:820},&quot;variant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;ivory&quot;,&quot;midnight&quot;,&quot;champagne&quot;],&quot;default&quot;:&quot;ivory&quot;,&quot;tsType&quot;:&quot;'ivory'|'midnight'|'champagne'&quot;}}">
+class Component extends DCLogic {
+  state = { phase: 'closed', now: Date.now() };
+
+  componentDidMount() {
+    this._tick = setInterval(() => this.setState({ now: Date.now() }), 1000);
+  }
+  componentWillUnmount() {
+    clearInterval(this._tick);
+    clearTimeout(this._to);
+  }
+
+  open() {
+    if (this.state.phase !== 'closed') return;
+    clearTimeout(this._to);
+    this.setState({ phase: 'flap' });          // flap unfolds slowly, seal releases
+    this._to = setTimeout(() => this.setState({ phase: 'out' }), 1500); // settle, then card glides up & out
+  }
+  close() {
+    if (this.state.phase !== 'out') return;
+    clearTimeout(this._to);
+    this.setState({ phase: 'flap' });          // card glides back in
+    this._to = setTimeout(() => this.setState({ phase: 'closed' }), 720); // then flap reseals
+  }
+
+  buildParticles() {
+    if (this._particles) return this._particles;
+    const seed = [
+      [16,560,5,0,3.6],[30,600,3,.4,4.2],[44,540,6,.9,3.2],[58,610,4,.3,4.6],
+      [70,560,3,1.2,3.8],[82,600,5,.6,3.4],[12,500,4,1.5,4.4],[88,520,4,1.1,3.6],
+      [24,470,3,.8,4.8],[50,640,6,0,3.2],[64,470,4,1.8,4.2],[38,650,3,1.3,3.9],
+      [76,640,5,.5,4.5],[20,630,4,2.0,3.5],[54,500,3,1.6,4.1],[46,590,7,.2,3.0],
+      [34,520,4,2.2,4.7],[68,560,3,1.0,3.7]
+    ];
+    this._particles = seed.map((p, i) => {
+      const [leftPct, top, size, delay, dur] = p;
+      const twinkle = i % 3 === 0;
+      return React.createElement('span', {
+        key: i,
+        style: {
+          position: 'absolute',
+          left: leftPct + '%',
+          top: top + 'px',
+          width: size + 'px',
+          height: size + 'px',
+          borderRadius: '50%',
+          background: 'radial-gradient(circle at 50% 40%, #fff4cf, #e7c25a 55%, #b8861f)',
+          boxShadow: '0 0 6px 1px rgba(216,178,74,.7)',
+          animation: `inv-rise ${dur}s ease-in ${delay}s infinite${twinkle ? `, inv-twinkle ${ (dur*0.5).toFixed(2) }s ease-in-out ${delay}s infinite` : ''}`,
+          willChange: 'transform, opacity'
+        }
+      });
+    });
+    return this._particles;
+  }
+
+  renderVals() {
+    const v = this.props.variant || 'ivory';
+    const themes = {
+      ivory: {
+        ornate: true, minimal: false,
+        frameBg: 'radial-gradient(125% 95% at 50% 0%, #fffdf8 0%, #f7efe0 58%, #efe4cf 100%)',
+        envBg: 'linear-gradient(158deg,#f8efda,#ece0c4)',
+        envEdge: '#d8bf86',
+        sealBg: 'radial-gradient(circle at 38% 30%, #ecd187, #c89f46 46%, #9c7528 82%, #7e5e1f)',
+        sealEdge: '#7d5e1f', sealInk: '#5a4216',
+        cardBg: '#fffdf7', cardBorder: '#c9a85a', cardBorder2: '#e3d2a0',
+        inkH: '#7a5c1e', inkSub: '#a98a45', inkBody: '#6f6048',
+        gold21: 'linear-gradient(135deg,#bf953f,#fcf6ba,#b38728,#fbf5b7,#aa771c)',
+        scriptCol: '#b3893a', divCol: '#c9a85a',
+        btnBg: 'linear-gradient(135deg,#c9a24a,#a87f2c)', btnInk: '#fffdf5', btnBorder: '#a87f2c',
+        seamCol: 'rgba(150,115,40,0.32)', badgeBorder: '#cdae62'
+      },
+      midnight: {
+        ornate: true, minimal: false,
+        frameBg: 'radial-gradient(125% 95% at 50% 0%, #1c1c25 0%, #101016 55%, #07070b 100%)',
+        envBg: 'linear-gradient(158deg,#22222e,#15151d)',
+        envEdge: '#b78f3e',
+        sealBg: 'radial-gradient(circle at 38% 30%, #f6dd86, #d0a647 46%, #9c7528 82%, #6f5018)',
+        sealEdge: '#caa24a', sealInk: '#241a06',
+        cardBg: 'linear-gradient(180deg,#16161f,#0e0e14)', cardBorder: '#bf9a44', cardBorder2: 'rgba(201,162,74,0.42)',
+        inkH: '#edd68c', inkSub: '#c9a85a', inkBody: '#cabd97',
+        gold21: 'linear-gradient(135deg,#f6dd86,#fff6cf,#cda23f,#fbe9a4,#b07d22)',
+        scriptCol: '#edd68c', divCol: '#bf9a44',
+        btnBg: 'linear-gradient(135deg,#e0bd5a,#a87f2c)', btnInk: '#1a1408', btnBorder: '#caa24a',
+        seamCol: 'rgba(201,162,74,0.34)', badgeBorder: 'rgba(201,162,74,0.55)'
+      },
+      champagne: {
+        ornate: false, minimal: true,
+        frameBg: 'linear-gradient(180deg,#fdfbf6,#f5f0e6)',
+        envBg: 'linear-gradient(158deg,#f4ede1,#e9dfce)',
+        envEdge: '#cdb88a',
+        sealBg: 'radial-gradient(circle at 40% 34%, #e1ca85, #c3a85a 58%, #9c8038)',
+        sealEdge: '#a98e4e', sealInk: '#6b5526',
+        cardBg: '#ffffff', cardBorder: '#ddc9a0', cardBorder2: 'transparent',
+        inkH: '#8a7333', inkSub: '#b09a5e', inkBody: '#7d7464',
+        gold21: 'linear-gradient(135deg,#cdbb6b,#ece0a6,#bfa75c)',
+        scriptCol: '#a98e4e', divCol: '#d8c79a',
+        btnBg: '#fbf7ee', btnInk: '#8a7333', btnBorder: '#cdbb6b',
+        seamCol: 'rgba(160,135,70,0.24)', badgeBorder: '#ddc9a0'
+      }
+    };
+    const t = themes[v] || themes.ivory;
+    const phase = this.state.phase;
+
+    const cardTransform =
+      phase === 'out' ? 'translateY(0px) scale(1)' :
+      'translateY(125px) scale(0.19)';
+    const cardZ = phase === 'out' ? 8 : 2;
+    const cardShadow = phase === 'out'
+      ? '0 40px 80px -24px rgba(40,28,0,.55), 0 8px 22px -8px rgba(40,28,0,.4), 0 2px 0 rgba(255,255,255,.4) inset'
+      : '0 10px 26px -10px rgba(40,28,0,.5), 0 2px 0 rgba(255,255,255,.3) inset';
+    const flapTransform = phase === 'closed' ? 'rotateX(0deg)' : 'rotateX(180deg)';
+    const flapZ = phase === 'closed' ? 5 : 1;
+    // envelope body: holds the card, then unfolds downward & away
+    const bodyTransform = phase === 'out'
+      ? 'perspective(1100px) rotateX(82deg) translateY(54px) scale(.99)'
+      : 'perspective(1100px) rotateX(0deg)';
+    const bodyOpacity = phase === 'out' ? 0 : 1;
+    const bodyZ = phase === 'out' ? 3 : 4;   // above the (small) card until reveal
+    const sealOpacity = phase === 'closed' ? 1 : 0;
+    const sealScale = phase === 'closed' ? 1 : 0.55;
+    const sealPe = phase === 'closed' ? 'auto' : 'none';
+    const envOpacity = phase === 'out' ? 0 : 1;
+    const cardOverflow = phase === 'out' ? 'auto' : 'hidden';
+    const hintOpacity = phase === 'closed' ? 1 : 0;
+    const particlesOpacity = phase === 'closed' ? 0 : 1;
+    const replayOpacity = phase === 'out' ? 1 : 0;
+    const replayPe = phase === 'out' ? 'auto' : 'none';
+    const big21 = t.minimal ? '96px' : '142px';
+
+    const target = Date.UTC(2026, 7, 1, 13, 0, 0); // 1 Aug 2026 15:00 SAST
+    let diff = Math.max(0, target - this.state.now);
+    const dd = Math.floor(diff / 86400000); diff -= dd * 86400000;
+    const hh = Math.floor(diff / 3600000); diff -= hh * 3600000;
+    const mm = Math.floor(diff / 60000); diff -= mm * 60000;
+    const ss = Math.floor(diff / 1000);
+    const pad = (n) => String(n).padStart(2, '0');
+
+    // RSVP deadline: 15 July 2026, 23:59 SAST
+    const rTarget = Date.UTC(2026, 6, 15, 21, 59, 0);
+    let rDiff = Math.max(0, rTarget - this.state.now);
+    const rdd = Math.floor(rDiff / 86400000); rDiff -= rdd * 86400000;
+    const rhh = Math.floor(rDiff / 3600000); rDiff -= rhh * 3600000;
+    const rmm = Math.floor(rDiff / 60000); rDiff -= rmm * 60000;
+    const rss = Math.floor(rDiff / 1000);
+
+    const calUrl = 'https://www.google.com/calendar/render?action=TEMPLATE&text=' +
+      encodeURIComponent("Aaliyah's 21st Celebration") +
+      '&dates=20260801T130000Z/20260801T210000Z&details=' +
+      encodeURIComponent("A night to remember \u2014 Aaliyah's 21st. Dress: Semi formal, Black & Gold. Please bring a bouquet of lilies or tulips.") +
+      '&location=' + encodeURIComponent('The Fairway Hotel, Spa & Golf Resort, 2 Setperk Rd, Randpark');
+    const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' +
+      encodeURIComponent('The Fairway Hotel Spa and Golf Resort, 2 Setperk Rd, Randpark');
+
+    return {
+      t, ornate: t.ornate, big21,
+      cardTransform, cardZ, cardShadow, flapTransform, flapZ,
+      bodyTransform, bodyOpacity, bodyZ,
+      sealOpacity, sealScale, sealPe, envOpacity, cardOverflow,
+      hintOpacity, particlesOpacity, particles: this.buildParticles(),
+      replayOpacity, replayPe,
+      dd: pad(dd), hh: pad(hh), mm: pad(mm), ss: pad(ss),
+      rdd: pad(rdd), rhh: pad(rhh), rmm: pad(rmm), rss: pad(rss),
+      calUrl, mapUrl,
+      open: () => this.open(), close: () => this.close()
+    };
+  }
+}
+</script>
+</body>
+</html>
